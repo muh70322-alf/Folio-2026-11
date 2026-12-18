@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✦ Irkham Fajri — Monochrome Portfolio ✦</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="theme-mono">
+
+  <!-- PRELOADER -->
+  <div class="preloader" id="preloader">
+    <div class="loader-ring">
+      <div class="ring-outer"></div>
+      <div class="ring-inner"></div>
+      <div class="loader-text">LOADING</div>
+    </div>
+    <div class="loader-percentage" id="loaderPercent">0%</div>
+  </div>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- MUSIC PLAYER (FITUR BARU) -->
+  <div class="music-player" id="musicPlayer">
+    <button class="music-btn" id="musicToggle" data-cursor-badge="Putar / Jeda Musik">
+      <i class="fas fa-music" id="musicIcon"></i>
+    </button>
+  </div>
+  
+  <!-- YOUTUBE HIDDEN CONTAINER -->
+  <div id="youtube-player-container" style="position:fixed; width:1px; height:1px; opacity:0; pointer-events:none; top:-9999px; left:-9999px;"></div>
+
+  <!-- THEME SWITCHER -->
+  <div class="theme-switcher" id="themeSwitcher">
+    <button class="theme-btn magnetic" id="themeToggle" data-cursor-badge="Ganti Tema">
+      <i class="fas fa-adjust"></i>
+    </button>
+    <div class="theme-options" id="themeOptions">
+      <div class="theme-option active" data-theme="mono" title="Monochrome (Default)">
+        <i class="fas fa-circle-half-stroke"></i>
+      </div>
+      <div class="theme-option" data-theme="gold" title="Golden Light">
+        <i class="fas fa-sun"></i>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="nebula"></canvas>
+  <div id="bg-effects-container" class="bg-mono-grain"></div>
+  <div id="particle-burst-container"></div>
+
+  <div class="marquee-bg">
+    <div class="marquee-content">
+      <span>WEB DEVELOPER ✦ UI/UX DESIGNER ✦ SANTRI ✦ CREATIVE ✦ </span>
+      <span>WEB DEVELOPER ✦ UI/UX DESIGNER ✦ SANTRI ✦ CREATIVE ✦ </span>
+    </div>
+  </div>
+
+  <div class="scroll-progress"><div class="scroll-bar" id="scrollBar"></div></div>
+
+  <!-- NAV -->
+  <nav class="side-nav">
+    <a href="#hero" class="nav-dot active" data-section="hero" data-cursor-badge="Beranda"><span>Beranda</span></a>
+    <a href="#about" class="nav-dot" data-section="about" data-cursor-badge="Tentang"><span>Tentang</span></a>
+    <a href="#skills" class="nav-dot" data-section="skills" data-cursor-badge="Keahlian"><span>Keahlian</span></a>
+    <a href="#experience" class="nav-dot" data-section="experience" data-cursor-badge="Pengalaman"><span>Pengalaman</span></a>
+    <a href="#projects" class="nav-dot" data-section="projects" data-cursor-badge="Proyek"><span>Proyek</span></a>
+    <a href="#gallery" class="nav-dot" data-section="gallery" data-cursor-badge="Galeri"><span>Galeri</span></a>
+    <a href="#contact" class="nav-dot" data-section="contact" data-cursor-badge="Kontak"><span>Kontak</span></a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" class="section hero-section">
+    <div class="hero-content parallax" data-speed="1">
+      <div class="profile-ring" data-cursor-badge="Muhammad Irkham Fajri">
+        <div class="profile-inner"><img src="irkham.jpeg" alt="Irkham" /></div>
+        <div class="profile-glow"></div>
+      </div>
+      <div class="hero-badge"><span class="live-dot"></span> Available for Work</div>
+      <h1 class="holo-text"><span id="scrambleName">Muhammad Irkham Fajri</span></h1>
+      <p class="subtitle">Web Developer <span class="dot-sep">✦</span> UI/UX Designer <span class="dot-sep">✦</span> Santri</p>
+      <div class="scroll-hint">
+        <p>Jelajahi Perjalanan Saya</p>
+        <i class="fas fa-chevron-down bounce"></i>
+      </div>
+    </div>
+    <div class="floating-orb orb-1 parallax" data-speed="2"></div>
+    <div class="floating-orb orb-2 parallax" data-speed="1.5"></div>
+    <div class="floating-orb orb-3 parallax" data-speed="2.5"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-badge">01 — TENTANG</div>
+      <h2 class="section-title reveal-text">Tentang <span class="gradient-text">Saya</span></h2>
+      <div class="about-grid">
+        <div class="holo-card tilt-card reveal-card" data-cursor-badge="Profil Singkat">
+          <div class="card-foil"></div>
+          <div class="card-icon"><i class="fas fa-user-astronaut"></i></div>
+          <h3>Siapa Saya?</h3>
+          <p>Assalamu'alaikum. Saya Muhammad Irkham Fajri, santri HSI Boarding School yang memiliki passion besar di bidang Web Development dan UI/UX Design. Saya percaya bahwa teknologi terbaik adalah yang menggabungkan estetika visual dengan fungsionalitas yang sempurna.</p>
+        </div>
+        <div class="holo-card tilt-card reveal-card" data-cursor-badge="Arah & Tujuan">
+          <div class="card-foil"></div>
+          <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+          <h3>Visi Saya</h3>
+          <p>Menjadi developer yang tidak hanya menulis kode dengan ihsan (kualitas terbaik), tetapi juga menciptakan pengalaman digital yang bermakna, membawa keberkahan, dan menghadirkan maslahat bagi umat serta masyarakat luas sebagai wujud ibadah dan rahmatan lil 'alamin.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="section-badge">02 — KEAHLIAN</div>
+      <h2 class="section-title reveal-text">Keahlian <span class="gradient-text">Teknis</span></h2>
+      <div class="skills-container">
+        <div class="skill-item reveal-card" data-cursor-badge="HTML5 • Expert">
+          <div class="skill-icon"><i class="fab fa-html5" style="color:#E34F26"></i></div>
+          <div class="skill-info"><h4>HTML5</h4><span>Expert</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="--w:95%"></div></div>
+        </div>
+        <div class="skill-item reveal-card" data-cursor-badge="CSS3 • Expert">
+          <div class="skill-icon"><i class="fab fa-css3-alt" style="color:#1572B6"></i></div>
+          <div class="skill-info"><h4>CSS3</h4><span>Expert</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="--w:90%"></div></div>
+        </div>
+        <div class="skill-item reveal-card" data-cursor-badge="JavaScript • Advanced">
+          <div class="skill-icon"><i class="fab fa-js" style="color:#F7DF1E"></i></div>
+          <div class="skill-info"><h4>JavaScript</h4><span>Advanced</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="--w:85%"></div></div>
+        </div>
+        <div class="skill-item reveal-card" data-cursor-badge="React.js • Intermediate">
+          <div class="skill-icon"><i class="fab fa-react" style="color:#61DAFB"></i></div>
+          <div class="skill-info"><h4>React.js</h4><span>Intermediate</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="--w:75%"></div></div>
+        </div>
+        <div class="skill-item reveal-card" data-cursor-badge="Figma • Advanced">
+          <div class="skill-icon"><i class="fab fa-figma" style="color:#F24E1E"></i></div>
+          <div class="skill-info"><h4>Figma</h4><span>Advanced</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="--w:80%"></div></div>
+        </div>
+        <div class="skill-item reveal-card" data-cursor-badge="Bahasa Arab • Intermediate">
+          <div class="skill-icon"><i class="fas fa-language" style="color:#8A2BE2"></i></div>
+          <div class="skill-info"><h4>Bahasa Arab</h4><span>Intermediate</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="--w:70%"></div></div>
+        </div>
+        <div class="skill-item reveal-card" data-cursor-badge="Bahasa Inggris • Intermediate">
+          <div class="skill-icon"><i class="fas fa-globe" style="color:#1E90FF"></i></div>
+          <div class="skill-info"><h4>Bahasa Inggris</h4><span>Intermediate</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="--w:75%"></div></div>
+        </div>
+        <div class="skill-item reveal-card" data-cursor-badge="IT • Advanced">
+          <div class="skill-icon"><i class="fas fa-laptop-code" style="color:#FFD700"></i></div>
+          <div class="skill-info"><h4>IT (Information Technology)</h4><span>Advanced</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="--w:85%"></div></div>
+        </div>
+        <div class="skill-item reveal-card" data-cursor-badge="Mutun • Advanced">
+          <div class="skill-icon"><i class="fas fa-book-open" style="color:#9370DB"></i></div>
+          <div class="skill-info"><h4>Mutun (Hafalan Matan)</h4><span>Advanced</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="--w:80%"></div></div>
+        </div>
+        <div class="skill-item reveal-card" data-cursor-badge="Al-Qur'an • Advanced">
+          <div class="skill-icon"><i class="fas fa-quran" style="color:#2E8B57"></i></div>
+          <div class="skill-info"><h4>Al-Qur'an</h4><span>Advanced</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="--w:90%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section">
+    <div class="container">
+      <div class="section-badge">03 — PERJALANAN</div>
+      <h2 class="section-title reveal-text">Pengalaman & <span class="gradient-text">Pendidikan</span></h2>
+      <div class="timeline">
+        <div class="timeline-line"></div>
+        <div class="timeline-item reveal-card">
+          <div class="timeline-dot"></div>
+          <div class="holo-card tilt-card" data-cursor-badge="2023 — Sekarang">
+            <div class="card-foil"></div>
+            <span class="date">2025 — Sekarang</span>
+            <h3>Santri HSI Boarding School</h3>
+            <p>Program Tahfidz & Pengembangan Karakter. Mendalami ilmu agama dan karakter mulia.</p>
+            <div class="timeline-tags"><span>Tahfidz</span><span>Karakter</span></div>
+          </div>
+        </div>
+        <div class="timeline-item reveal-card">
+          <div class="timeline-dot"></div>
+          <div class="holo-card tilt-card" data-cursor-badge="2023 — Sekarang">
+            <div class="card-foil"></div>
+            <span class="date">2023 — Sekarang</span>
+            <h3>Santri Pengembangan Web</h3>
+            <p>Belajar dan mengembangkan proyek web dengan HTML, CSS, JS, React, dan Figma.</p>
+            <div class="timeline-tags"><span>Web Dev</span><span>UI/UX</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section projects-section">
+    <div class="horizontal-scroll-container">
+      <div class="horizontal-scroll-wrapper" id="horizontalWrapper">
+        <div class="project-intro">
+          <div class="section-badge">04 — KARYA</div>
+          <h2 class="section-title reveal-text">Proyek <span class="gradient-text">Unggulan</span></h2>
+          <p>Geser dan Klik kartu untuk menonton video <i class="fas fa-arrow-right"></i></p>
+        </div>
+
+        <div class="project-card-h holo-card tilt-card clickable-project" data-link="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-title="Belajar IT">
+          <div class="card-foil"></div>
+          <div class="proj-img bg-grad-1"><div class="proj-overlay"><div class="play-btn"><i class="fas fa-play"></i></div><span>Buka Video</span></div></div>
+          <div class="proj-content"><h3>Belajar IT</h3><p>Website pembelajaran interaktif.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div></div>
+        </div>
+
+        <div class="project-card-h holo-card tilt-card clickable-project" data-link="" data-title="Nasehat">
+          <div class="card-foil"></div>
+          <div class="proj-img bg-grad-2"><div class="proj-overlay"><div class="play-btn"><i class="fas fa-play"></i></div><span>Buka Video</span></div></div>
+          <div class="proj-content"><h3>Nasehat</h3><p>Cerita interaktif bahasa Arab.</p><div class="tags"><span>HTML</span><span>CSS</span></div></div>
+        </div>
+
+        <div class="project-card-h holo-card tilt-card clickable-project" data-link="C:\Users\User\Videos\b arab\irkham tasmi juz 30.mp4" data-title="Ujian Tahfidz Juz 30">
+          <div class="card-foil"></div>
+          <div class="proj-img" style="background: linear-gradient(135deg,#2E8B57,#00F0FF);"><div class="proj-overlay"><div class="play-btn"><i class="fas fa-quran"></i></div><span>Tonton Ujian</span></div></div>
+          <div class="proj-content"><h3>Ujian Tahfidz Juz 30</h3><p>Setoran hafalan Al-Qur'an Juz 30.</p><div class="tags"><span>Tahfidz</span><span>Al-Qur'an</span></div></div>
+        </div>
+
+        <div class="project-card-h holo-card tilt-card clickable-project" data-link="https://drive.google.com/file/d/1YMByO3OhlBnc3v4CEAwvjXe-N4qrlaE6/view?usp=drive_link" data-title="Ujian Tahfidz Juz 29">
+          <div class="card-foil"></div>
+          <div class="proj-img" style="background: linear-gradient(135deg,#00F0FF,#7A00FF);"><div class="proj-overlay"><div class="play-btn"><i class="fas fa-quran"></i></div><span>Tonton Ujian</span></div></div>
+          <div class="proj-content"><h3>Ujian Tahfidz Juz 29</h3><p>Setoran hafalan Al-Qur'an Juz 29.</p><div class="tags"><span>Tahfidz</span><span>Al-Qur'an</span></div></div>
+        </div>
+
+        <div class="project-card-h holo-card tilt-card clickable-project" data-link="https://drive.google.com/file/d/1_9D5zeCv6zDcUBtEX8F_7WskbYnqPRS2/view?usp=sharing" data-title="Ujian Tahfidz Juz 28">
+          <div class="card-foil"></div>
+          <div class="proj-img" style="background: linear-gradient(135deg,#7A00FF,#FF00E5);"><div class="proj-overlay"><div class="play-btn"><i class="fas fa-quran"></i></div><span>Tonton Ujian</span></div></div>
+          <div class="proj-content"><h3>Ujian Tahfidz Juz 28</h3><p>Setoran hafalan Al-Qur'an Juz 28.</p><div class="tags"><span>Tahfidz</span><span>Al-Qur'an</span></div></div>
+        </div>
+
+        <div class="project-card-h holo-card tilt-card clickable-project" data-link="https://drive.google.com/file/d/1ZXPVWMzcNivaR4P9uLAkL-7uiem2oSUZ/view?usp=drive_link" data-title="Vlog Bahasa Inggris 1">
+          <div class="card-foil"></div>
+          <div class="proj-img" style="background: linear-gradient(135deg,#B8860B,#8B4513);"><div class="proj-overlay"><div class="play-btn"><i class="fas fa-video"></i></div><span>Tonton Vlog</span></div></div>
+          <div class="proj-content"><h3>Vlog Bahasa Inggris 1</h3><p>Introduction.</p><div class="tags"><span>English</span><span>Vlog</span></div></div>
+        </div>
+
+        <div class="project-card-h holo-card tilt-card clickable-project" data-link="" data-title="Vlog Bahasa Inggris 2">
+          <div class="card-foil"></div>
+          <div class="proj-img" style="background: linear-gradient(135deg,#B8860B,#8B4513);"><div class="proj-overlay"><div class="play-btn"><i class="fas fa-video"></i></div><span>Tonton Vlog</span></div></div>
+          <div class="proj-content"><h3>Vlog Bahasa Inggris 2</h3><p>Daily Activity in the pesantren.</p><div class="tags"><span>English</span><span>Vlog</span></div></div>
+        </div>
+
+        <div class="project-card-h holo-card tilt-card clickable-project" data-link="https://drive.google.com/file/d/1L2RjtVEnyP98djvCe92ozUAd2ctTyXCD/view?usp=drive_link" data-title="Vlog Bahasa Inggris 3">
+          <div class="card-foil"></div>
+          <div class="proj-img" style="background: linear-gradient(135deg,#B8860B,#8B4513);"><div class="proj-overlay"><div class="play-btn"><i class="fas fa-video"></i></div><span>Tonton Vlog</span></div></div>
+          <div class="proj-content"><h3>Vlog Bahasa Inggris 3</h3><p>Calling by WA.</p><div class="tags"><span>English</span><span>Vlog</span></div></div>
+        </div>
+
+        <div class="project-card-h holo-card tilt-card clickable-project" data-link="https://drive.google.com/file/d/1QpqTg_KNO-iwoEZAsx5uYpOBF61iKzlL/view?usp=drive_link" data-title="Vlog Bahasa Inggris 4">
+          <div class="card-foil"></div>
+          <div class="proj-img" style="background: linear-gradient(135deg,#B8860B,#8B4513);"><div class="proj-overlay"><div class="play-btn"><i class="fas fa-video"></i></div><span>Tonton Vlog</span></div></div>
+          <div class="proj-content"><h3>Vlog Bahasa Inggris 4</h3><p>Daily Activity in the house /dormitory/school.</p><div class="tags"><span>English</span><span>Vlog</span></div></div>
+        </div>
+
+        <div class="project-card-h holo-card tilt-card clickable-project" data-link="https://docs.google.com/videos/d/1htF0KS8FylVAapc-ZHeTyh2-l758ij7O0awblZB95Gc/edit?usp=drive_link" data-title="Vlog Bahasa Inggris 5">
+          <div class="card-foil"></div>
+          <div class="proj-img" style="background: linear-gradient(135deg,#B8860B,#2E8B57);"><div class="proj-overlay"><div class="play-btn"><i class="fas fa-video"></i></div><span>Tonton Vlog</span></div></div>
+          <div class="proj-content"><h3>Vlog Bahasa Inggris 5</h3><p>Iklan (group).</p><div class="tags"><span>English</span><span>Vlog</span></div></div>
+        </div>
+        <div class="project-card-h holo-card tilt-card clickable-project" data-link="https://drive.google.com/file/d/1-loJ4oq-EqkZHQ1V-EyXDjcBqyWBzk9G/view?usp=drive_link" data-title="Vlog Bahasa Inggris 6">
+          <div class="card-foil"></div>
+          <div class="proj-img" style="background: linear-gradient(135deg,#B8860B,#2E8B57);"><div class="proj-overlay"><div class="play-btn"><i class="fas fa-video"></i></div><span>Tonton Vlog</span></div></div>
+          <div class="proj-content"><h3>Vlog Bahasa Inggris 6</h3><p>poster.</p><div class="tags"><span>English</span><span>Vlog</span></div></div>
+        </div>
+        <div class="project-card-h holo-card tilt-card clickable-project" data-link="https://drive.google.com/file/d/1tCpzIX10ar17mbfPyjTG9IA11LgJPlP4/view?usp=drivesdk" data-title="Vlog Bahasa Inggris 7">
+          <div class="card-foil"></div>
+          <div class="proj-img" style="background: linear-gradient(135deg,#B8860B,#2E8B57);"><div class="proj-overlay"><div class="play-btn"><i class="fas fa-video"></i></div><span>Tonton Vlog</span></div></div>
+          <div class="proj-content"><h3>Vlog Bahasa Inggris 7</h3><p>Podcast.</p><div class="tags"><span>English</span><span>Vlog</span></div></div>
+        </div>
+        <div class="project-card-h holo-card tilt-card clickable-project" data-link="https://drive.google.com/file/d/1zn2QUR4-qjo-p9wrNDMTWD_TxoWm2gLw/view?usp=drivesdk" data-title="Vlog Bahasa Inggris 8">
+          <div class="card-foil"></div>
+          <div class="proj-img" style="background: linear-gradient(135deg,#B8860B,#2E8B57);"><div class="proj-overlay"><div class="play-btn"><i class="fas fa-video"></i></div><span>Tonton Vlog</span></div></div>
+          <div class="proj-content"><h3>Vlog Bahasa Inggris 8</h3><p>Role Play.</p><div class="tags"><span>English</span><span>Vlog</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="section gallery-section">
+    <div class="container">
+      <div class="section-badge">05 — GALERI</div>
+      <h2 class="section-title reveal-text">Galeri <span class="gradient-text">Karya & Kenangan</span></h2>
+      <p class="gallery-subtitle reveal-text">Momen, desain, dan dokumentasi perjalanan saya</p>
+
+      <div class="gallery-filters reveal-text">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="design">Desain</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="event">Dokumentasi</button>
+        <button class="filter-btn" data-filter="kenangan">Kenangan Santri</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item tilt-card reveal-card" data-category="kenangan" data-src="hsi1.jpeg">
+          <div class="card-foil"></div><img src="hsi1.jpeg" alt="Kenangan 1" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Kenangan Santri 1</span></div>
+        </div>
+        <div class="gallery-item tilt-card reveal-card" data-category="kenangan" data-src="da1.JPG">
+          <div class="card-foil"></div><img src="da1.JPG" alt="Kenangan 2" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Kenangan Santri 2</span></div>
+        </div>
+        <div class="gallery-item tilt-card reveal-card" data-category="kenangan" data-src="hsi5.jpeg">
+          <div class="card-foil"></div><img src="hsi5.jpeg" alt="Kenangan 3" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Kenangan Santri 3</span></div>
+        </div>
+        <div class="gallery-item tilt-card reveal-card" data-category="kenangan" data-src="plenger.jpg">
+          <div class="card-foil"></div><img src="plenger.jpg" alt="Kenangan 4" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Kenangan Santri 4</span></div>
+        </div>
+        <div class="gallery-item tilt-card reveal-card" data-category="kenangan" data-src="2025.jpg">
+          <div class="card-foil"></div><img src="2025.jpg" alt="Kenangan 5" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Kenangan Santri 5</span></div>
+        </div>
+        <div class="gallery-item tilt-card reveal-card" data-category="kenangan" data-src="32.jpg">
+          <div class="card-foil"></div><img src="32.jpg" alt="Kenangan 6" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Kenangan Santri 6</span></div>
+        </div>
+        <div class="gallery-item tilt-card reveal-card" data-category="kenangan" data-src="alquran.jpg">
+          <div class="card-foil"></div><img src="alquran.jpg" alt="Kenangan 7" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Kenangan Santri 7</span></div>
+        </div>
+        <div class="gallery-item tilt-card reveal-card" data-category="kenangan" data-src="da4.png">
+          <div class="card-foil"></div><img src="da4.png" alt="Kenangan 8" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Kenangan Santri 8</span></div>
+        </div>
+        <div class="gallery-item tilt-card reveal-card" data-category="kenangan" data-src="zahran.jpg">
+          <div class="card-foil"></div><img src="zahran.jpg" alt="Kenangan 9" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Kenangan Santri 9</span></div>
+        </div>
+        <div class="gallery-item tilt-card reveal-card" data-category="design" data-src="poster.png">
+          <div class="card-foil"></div><img src="poster.png" alt="Poster Design" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Poster Design</span></div>
+        </div>
+        <div class="gallery-item tilt-card reveal-card" data-category="web" data-src="IT.jpg">
+          <div class="card-foil"></div><img src="IT.jpg" alt="Belajar IT" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Belajar IT</span></div>
+        </div>
+        <div class="gallery-item tilt-card reveal-card" data-category="event" data-src="hsi..jpg">
+          <div class="card-foil"></div><img src="hsi..jpg" alt="HSI Event" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>HSI Event</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Tutup">&times;</button>
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-badge">06 — KONTAK</div>
+      <h2 class="section-title reveal-text">Hubungi <span class="gradient-text">Saya</span></h2>
+
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <a href="https://wa.me/6285642072740" target="_blank" rel="noopener" class="info-item tilt-card">
+            <div class="info-icon" style="color:#25D366"><i class="fab fa-whatsapp"></i></div>
+            <div class="info-text"><h4>Telepon / WhatsApp</h4><p>+62 856 4207 2740</p></div>
+          </a>
+          <a href="mailto:irkhamfajri67@gmail.com" class="info-item tilt-card">
+            <div class="info-icon" style="color:#EA4335"><i class="fas fa-envelope"></i></div>
+            <div class="info-text"><h4>Email</h4><p>irkhamfajri67@gmail.com</p></div>
+          </a>
+          <a href="https://instagram.com/Irkhamfjr12_" target="_blank" rel="noopener" class="info-item tilt-card">
+            <div class="info-icon" style="color:#E1306C"><i class="fab fa-instagram"></i></div>
+            <div class="info-text"><h4>Instagram</h4><p>@Irkhamfjr12_</p></div>
+          </a>
+          <div class="info-item tilt-card">
+            <div class="info-icon" style="color:#FFD700"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="info-text"><h4>Lokasi</h4><p>HSI Boarding School</p></div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <form class="contact-form holo-card tilt-card" id="contactFormElement">
+            <div class="card-foil"></div>
+            <div class="send-method">
+              <p class="method-label">Pilih metode pengiriman:</p>
+              <div class="method-tabs">
+                <button type="button" class="method-btn active" data-method="wa"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                <button type="button" class="method-btn" data-method="email"><i class="fas fa-envelope"></i> Email</button>
+              </div>
+            </div>
+            <div class="form-group"><input type="text" id="senderName" placeholder="Nama Lengkap" required /></div>
+            <div class="form-group"><input type="email" id="senderEmail" placeholder="Email Anda" required /></div>
+            <div class="form-group"><textarea rows="4" id="senderMessage" placeholder="Tulis pesan Anda di sini..." required></textarea></div>
+            <button type="button" class="btn-glow magnetic" id="submitBtn" style="background: linear-gradient(135deg, #25D366, #128C7E);">
+              Kirim via WhatsApp <i class="fab fa-whatsapp"></i>
+            </button>
+            <p id="formStatus"></p>
+          </form>
+
+          <div class="history-card holo-card tilt-card" style="margin-top: 20px;">
+            <h4 style="margin-bottom: 15px;"><i class="fas fa-history"></i> Riwayat Pesan Anda</h4>
+            <div id="chatHistory" class="chat-history">
+              <p class="empty-history">Belum ada pesan yang terkirim.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <p>© 2024 Muhammad Irkham Fajri. Crafted with <i class="fas fa-heart" style="color:#C5A059"></i> and Code.</p>
+      </footer>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
